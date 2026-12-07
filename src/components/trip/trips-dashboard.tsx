@@ -68,6 +68,7 @@ export function TripsDashboard({
   const [creating, setCreating] = useState(false)
   const [seeding, setSeeding] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [createError, setCreateError] = useState<string | null>(null)
 
   // Create form state
   const [name, setName] = useState('')
@@ -82,9 +83,10 @@ export function TripsDashboard({
   async function handleCreateTrip(e: React.FormEvent) {
     e.preventDefault()
     setError(null)
+    setCreateError(null)
 
     if (endDate < startDate) {
-      setError('End date must be on or after the start date.')
+      setCreateError('End date must be on or after the start date.')
       return
     }
 
@@ -109,7 +111,7 @@ export function TripsDashboard({
       router.push(`/trips/${tripId}`)
       router.refresh()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create trip.')
+      setCreateError(err instanceof Error ? err.message : 'Could not create trip.')
     } finally {
       setCreating(false)
     }
@@ -238,6 +240,13 @@ export function TripsDashboard({
               </DialogHeader>
 
               <form onSubmit={handleCreateTrip} className="space-y-3 pt-2">
+                {createError && (
+                  <Alert variant="destructive">
+                    <AlertCircle className="size-4" />
+                    <AlertDescription>{createError}</AlertDescription>
+                  </Alert>
+                )}
+
                 <div className="space-y-1.5">
                   <Label htmlFor="trip-name">Trip Name</Label>
                   <Input
