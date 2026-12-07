@@ -1,8 +1,10 @@
 import { createServerClient } from '@supabase/ssr'
+import { io } from 'next/cache'
 import { cookies } from 'next/headers'
 import { getSupabaseConfig } from './config'
 
 export async function createClient() {
+  await io()
   const { url, anonKey, isConfigured } = getSupabaseConfig()
   if (!isConfigured) {
     return null

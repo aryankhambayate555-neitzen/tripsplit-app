@@ -67,6 +67,7 @@ create table if not exists public.expenses (
   split_type text not null check (split_type in ('equal', 'exact')),
   is_fixed_cost boolean not null default false,
   admin_override boolean not null default false,
+  version integer not null default 1,
   notes text not null default '',
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
@@ -560,6 +561,7 @@ begin
       split_type = p_split_type,
       is_fixed_cost = coalesce(p_is_fixed_cost, false),
       admin_override = coalesce(p_admin_override, false),
+      version = version + 1,
       notes = coalesce(p_notes, '')
     where id = p_expense_id and trip_id = p_trip_id
     returning id into v_expense_id;

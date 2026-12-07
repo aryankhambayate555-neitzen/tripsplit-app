@@ -69,6 +69,7 @@ export interface ExpenseRow {
   split_type: SplitType
   is_fixed_cost: boolean
   admin_override: boolean
+  version?: number
   notes: string
   created_by: string | null
   created_at: string
